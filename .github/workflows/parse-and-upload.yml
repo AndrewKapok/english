@@ -1,0 +1,49 @@
+name: Parse Docs and Upload to D1
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'docs/**'
+      - 'parse_docs.py'
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  parse-and-upload:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+
+    - name: Run parse_docs.py
+      run: |
+        python parse_docs.py
+
+    - name: Upload SQL artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: init-sql
+        path: db/init.sql
+
+    - name: Install Wrangler
+      run: npm install -g wrangler
+
+    - name: Upload to D1 Database
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+      run: |
+        wrangler d1 execute english-search-db --file=./db/init.sql
