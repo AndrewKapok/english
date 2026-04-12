@@ -3,11 +3,6 @@ name: Parse Docs and Upload to D1
 on:
   push:
     branches: [ main, master ]
-    paths:
-      - 'docs/**'
-      - 'parse_docs.py'
-  pull_request:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
