@@ -41,4 +41,4 @@ jobs:
         CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
       run: |
-        wrangler d1 execute english-search-db --file=./db/init.sql
+        wrangler d1 execute ${{ secrets.D1_DATABASE_ID }} --file=./db/init.sql --remote
