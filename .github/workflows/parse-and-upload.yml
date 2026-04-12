@@ -42,4 +42,4 @@ jobs:
         D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
       run: |
         echo "Executing SQL on database..."
-        wrangler d1 execute ${{ secrets.D1_DATABASE_ID }} --file=./db/init.sql
+        wrangler d1 execute ${{ secrets.D1_DATABASE_ID }} --file=./db/init.sql --remote
